@@ -1,0 +1,1877 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#090909">
+<title>DARK MIKEY — Classified Character Archive</title>
+<meta name="description" content="Большая фанатская база данных Мандзиро Сано из Tokyo Revengers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#080808;
+ --panel:#101010;
+ --panel2:#151515;
+ --red:#e50925;
+ --red2:#ff3048;
+ --text:#f4f4f4;
+ --muted:#858585;
+ --line:#292929;
+ --sidebar:245px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:Inter,Arial,sans-serif;
+ overflow-x:hidden;
+}
+body.modal-open{overflow:hidden}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+button{cursor:pointer}
+img{display:block;max-width:100%}
+::selection{background:var(--red);color:white}
+::-webkit-scrollbar{width:7px}
+::-webkit-scrollbar-track{background:#080808}
+::-webkit-scrollbar-thumb{background:#5b101a;border-radius:10px}
+#progress{
+ position:fixed;top:0;left:0;height:3px;width:0;
+ background:var(--red);z-index:500;
+ box-shadow:0 0 15px var(--red);
+}
+.noise{
+ position:fixed;inset:0;z-index:1000;pointer-events:none;
+ opacity:.045;
+ background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.layout{min-height:100vh}
+.sidebar{
+ position:fixed;top:0;left:0;bottom:0;width:var(--sidebar);
+ background:#0b0b0b;border-right:1px solid var(--line);
+ z-index:200;display:flex;flex-direction:column;
+ padding:25px 17px;
+ transition:.3s;
+}
+.brand{
+ font:700 27px Oswald,sans-serif;
+ letter-spacing:2px;padding:5px 10px 24px;
+ border-bottom:1px solid var(--line);
+}
+.brand span{color:var(--red)}
+.brand small{
+ display:block;color:#777;font:9px Inter,sans-serif;
+ letter-spacing:3px;margin-top:3px;
+}
+.side-label{
+ font-size:9px;color:#666;letter-spacing:3px;
+ margin:25px 10px 10px;
+}
+.side-nav{display:grid;gap:5px}
+.side-nav a,.side-action{
+ display:flex;align-items:center;gap:12px;
+ padding:12px 11px;color:#929292;
+ font-size:12px;border:1px solid transparent;
+ transition:.2s;background:none;text-align:left;width:100%;
+}
+.side-nav a:hover,.side-nav a.active,.side-action:hover{
+ color:white;background:#171010;border-color:#371018;
+}
+.side-nav a.active{border-left:3px solid var(--red)}
+.nav-icon{width:19px;text-align:center;color:var(--red);font-size:15px}
+.side-bottom{margin-top:auto}
+.status{
+ padding:13px;border:1px solid #252525;
+ background:#101010;font-size:10px;color:#888;
+ line-height:1.8;
+}
+.status strong{color:#e34}
+.status-dot{
+ display:inline-block;width:7px;height:7px;
+ background:#e50925;border-radius:50%;margin-right:7px;
+ box-shadow:0 0 8px #e50925;
+}
+.main{margin-left:var(--sidebar);min-height:100vh}
+.topbar{
+ height:65px;position:sticky;top:0;z-index:150;
+ background:rgba(8,8,8,.91);backdrop-filter:blur(15px);
+ border-bottom:1px solid var(--line);
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 35px;
+}
+.breadcrumb{font-size:11px;color:#777;letter-spacing:1px}
+.breadcrumb span{color:var(--red)}
+.top-actions{display:flex;gap:10px}
+.icon-btn{
+ width:37px;height:37px;border:1px solid #333;
+ background:#111;color:#ddd;font-size:15px;
+ transition:.2s;
+}
+.icon-btn:hover{border-color:var(--red);color:var(--red)}
+.mobile-brand,.mobile-menu{display:none}
+.content{max-width:1450px;margin:auto;padding:0 35px 70px}
+.hero{
+ min-height:560px;position:relative;overflow:hidden;
+ display:flex;align-items:center;
+ border-bottom:1px solid #242424;
+ margin:0 -35px;padding:60px 35px;
+ background:
+ linear-gradient(90deg,#080808 0%,rgba(8,8,8,.96) 28%,rgba(8,8,8,.32) 100%),
+ linear-gradient(0deg,#080808,transparent 35%),
+ url("https://s.animeanime.jp/imgs/p/64XVvff3mD9cFhi_PU1_DqGg_6ytrq_oqaqr/500983.jpg?zoom=spacing") center 35%/cover;
+}
+.hero:after{
+ content:"MIKEY";position:absolute;right:-20px;bottom:-75px;
+ font:700 clamp(130px,24vw,310px) Oswald;
+ color:rgba(255,255,255,.035);pointer-events:none;
+}
+.hero-content{position:relative;z-index:2;max-width:650px}
+.tag{
+ display:inline-flex;align-items:center;gap:9px;
+ border:1px solid #56101b;background:#1a080b;
+ color:#ff5266;padding:8px 12px;
+ font-size:9px;letter-spacing:2px;font-weight:700;
+}
+.hero h1{
+ font:700 clamp(65px,10vw,125px)/.91 Oswald;
+ letter-spacing:-3px;margin:25px 0 15px;
+}
+.hero h1 span{display:block;color:var(--red)}
+.jp{color:#999;letter-spacing:5px;font-size:12px}
+.hero p{
+ color:#aaa;line-height:1.9;font-size:13px;
+ max-width:490px;margin:22px 0;
+}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{
+ padding:13px 20px;font-size:10px;letter-spacing:1.5px;
+ font-weight:700;border:1px solid var(--red);
+ text-transform:uppercase;transition:.25s;
+}
+.btn.red{background:var(--red);color:white}
+.btn.dark{background:rgba(0,0,0,.4);color:white;border-color:#555}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 25px #e5092530}
+.hero-meta{
+ position:absolute;right:35px;bottom:30px;z-index:3;
+ color:#aaa;font:12px Oswald;letter-spacing:3px;
+}
+.section{padding:65px 0 15px}
+.section-head{
+ display:flex;justify-content:space-between;
+ align-items:end;gap:20px;margin-bottom:25px;
+}
+.eyebrow{font-size:9px;color:var(--red);letter-spacing:3px;font-weight:700}
+.title{
+ font:600 clamp(30px,5vw,47px) Oswald;
+ text-transform:uppercase;margin-top:8px;
+}
+.title span{color:var(--red)}
+.sub{
+ color:#858585;font-size:12px;line-height:1.8;
+ max-width:600px;margin-top:10px;
+}
+.section-number{font:50px Oswald;color:#242424}
+.grid{display:grid;gap:15px}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.box{
+ background:linear-gradient(145deg,#141414,#0d0d0d);
+ border:1px solid var(--line);padding:22px;
+ transition:.25s;min-width:0;
+}
+.box:hover{border-color:#63131f;transform:translateY(-3px)}
+.box-label{
+ color:var(--red);font-size:9px;
+ letter-spacing:2px;font-weight:700;
+}
+.box h3{font:500 22px Oswald;margin:12px 0}
+.box p{font-size:12px;color:#999;line-height:1.85}
+.big-number{font:600 36px Oswald;color:var(--red)}
+.profile{
+ display:grid;grid-template-columns: minmax(240px,.8fr) 1.2fr;
+ gap:18px;
+}
+.profile-image{
+ min-height:420px;position:relative;overflow:hidden;
+ background:#171717;
+ border:1px solid var(--line);
+}
+.profile-image img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center 25%}
+.image-caption{
+ position:absolute;bottom:0;left:0;right:0;
+ padding:35px 18px 17px;
+ background:linear-gradient(transparent,#000);
+ font:24px Oswald;
+}
+.image-caption small{display:block;color:#aaa;font:9px Inter;letter-spacing:2px}
+.profile-info{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.data{
+ padding:15px;background:#111;border:1px solid #242424;
+}
+.data small{display:block;color:#777;font-size:9px;letter-spacing:1px}
+.data strong{display:block;margin-top:8px;font-size:12px;line-height:1.5}
+.data.wide{grid-column:span 2}
+.article{
+ color:#aaa;font-size:13px;line-height:2;
+}
+.article p{margin-bottom:15px}
+.article strong{color:#eee}
+.article h3{font:23px Oswald;color:white;margin:25px 0 10px}
+.callout{
+ border-left:3px solid var(--red);
+ padding:17px 20px;background:#170a0c;
+ color:#c8aeb1;font-size:12px;line-height:1.8;
+ margin:20px 0;
+}
+.warning{
+ border:1px solid #5b2929;background:#190c0c;
+ padding:15px;color:#d4a0a0;font-size:11px;line-height:1.8;
+ margin:15px 0;
+}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}
+.tab{
+ padding:10px 14px;background:#111;border:1px solid #333;
+ color:#999;font-size:10px;letter-spacing:1px;
+}
+.tab.active,.tab:hover{background:#300b12;border-color:var(--red);color:white}
+.timeline{position:relative;margin:25px 0 0 8px}
+.timeline:before{
+ content:"";position:absolute;top:5px;bottom:10px;left:7px;
+ width:1px;background:#5a111d;
+}
+.time-item{padding:0 0 28px 32px;position:relative}
+.time-item:before{
+ content:"";position:absolute;left:2px;top:4px;
+ width:11px;height:11px;background:var(--red);
+ transform:rotate(45deg);box-shadow:0 0 12px #e50925;
+}
+.time-item small{font-size:9px;color:var(--red);letter-spacing:2px}
+.time-item h3{font:21px Oswald;margin:7px 0}
+.time-item p{font-size:12px;color:#999;line-height:1.8}
+.character{
+ background:#111;border:1px solid #292929;overflow:hidden;
+ cursor:pointer;transition:.25s;
+}
+.character:hover{transform:translateY(-5px);border-color:var(--red)}
+.character-img{
+ height:150px;display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(circle,#3c111a,#101010 70%);
+ overflow:hidden;
+}
+.character-img img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.character-img b{font:38px Oswald;color:#ffffff30}
+.character-body{padding:15px}
+.character-body small{color:var(--red);font-size:9px;letter-spacing:2px}
+.character-body h3{font:21px Oswald;margin:7px 0}
+.character-body p{color:#888;font-size:11px;line-height:1.7}
+.search-row{display:flex;gap:10px;margin-bottom:18px}
+.search{
+ width:100%;background:#111;border:1px solid #333;
+ color:white;padding:13px 15px;outline:none;font-size:12px;
+}
+.search:focus{border-color:var(--red)}
+.filter-count{font-size:10px;color:#777;align-self:center;white-space:nowrap}
+.relation{
+ display:flex;align-items:center;gap:15px;
+ padding:16px;border:1px solid #292929;background:#111;
+}
+.relation-icon{
+ width:43px;height:43px;display:grid;place-items:center;
+ background:#270b11;color:var(--red);font:20px Oswald;
+}
+.relation h4{font:18px Oswald}
+.relation p{font-size:10px;color:#888;margin-top:4px}
+.gallery-card{
+ position:relative;height:230px;overflow:hidden;
+ background:#171717;border:1px solid #333;cursor:pointer;
+}
+.gallery-card img{
+ width:100%;height:100%;object-fit:cover;
+ transition:.4s;
+}
+.gallery-card:hover img{transform:scale(1.07);filter:brightness(.7)}
+.gallery-card span{
+ position:absolute;bottom:0;left:0;right:0;
+ padding:25px 14px 12px;
+ background:linear-gradient(transparent,#000);
+ font:17px Oswald;
+}
+.quote-box{
+ padding:35px;border:1px solid #3c151c;
+ background:radial-gradient(ellipse at center,#250c12,#101010);
+ text-align:center;
+}
+.quote-box .qmark{font:75px Georgia;color:var(--red);line-height:1}
+.quote-box blockquote{font:clamp(22px,4vw,36px) Oswald;line-height:1.4}
+.quote-box small{display:block;margin-top:18px;color:#777;font-size:9px;letter-spacing:3px}
+.accordion{border:1px solid #292929;margin-bottom:9px;background:#111}
+.accordion-btn{
+ width:100%;background:none;color:#eee;border:0;
+ padding:17px;text-align:left;display:flex;
+ justify-content:space-between;font-size:12px;
+}
+.accordion-content{
+ display:none;padding:0 17px 17px;
+ color:#999;font-size:12px;line-height:1.8;
+}
+.accordion.open .accordion-content{display:block}
+.accordion.open .plus{color:var(--red)}
+.source-list a{
+ display:block;padding:13px 15px;border-bottom:1px solid #292929;
+ color:#bbb;font-size:11px;transition:.2s;
+}
+.source-list a:hover{color:var(--red);padding-left:22px}
+.source-list a span{float:right;color:var(--red)}
+footer{
+ margin-top:75px;padding:30px 0;
+ border-top:1px solid #292929;
+ display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+ color:#777;font-size:10px;line-height:1.8;
+}
+footer strong{font:24px Oswald;color:white}
+footer strong span{color:var(--red)}
+.modal{
+ position:fixed;inset:0;z-index:800;
+ display:none;align-items:center;justify-content:center;
+ background:#000d;backdrop-filter:blur(9px);padding:18px;
+}
+.modal.show{display:flex}
+.modal-window{
+ width:min(700px,100%);max-height:85vh;overflow:auto;
+ background:#111;border:1px solid #54202a;
+ box-shadow:0 20px 100px #000;
+ position:relative;
+}
+.modal-close{
+ position:absolute;right:12px;top:12px;
+ width:36px;height:36px;background:#210b10;
+ color:white;border:1px solid #54202a;z-index:2;
+}
+.modal-body{padding:30px}
+.modal-body h2{font:32px Oswald;margin:10px 0}
+.modal-body p{color:#aaa;font-size:12px;line-height:1.9}
+.modal-body img{width:100%;max-height:400px;object-fit:contain;margin-bottom:20px}
+.toast{
+ position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);
+ opacity:0;pointer-events:none;z-index:1000;
+ padding:12px 18px;background:#260b11;border:1px solid var(--red);
+ color:white;font-size:11px;transition:.3s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.mobile-overlay{display:none}
+.empty{grid-column:1/-1;color:#777;padding:25px;text-align:center;font-size:12px}
+.reveal{opacity:0;transform:translateY(17px);transition:.65s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:1050px){
+ :root{--sidebar:210px}
+ .grid-4{grid-template-columns:repeat(2,1fr)}
+ .grid-3{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:760px){
+ :root{--sidebar:0px}
+ .sidebar{width:260px;transform:translateX(-105%)}
+ .sidebar.open{transform:translateX(0)}
+ .main{margin-left:0}
+ .topbar{height:58px;padding:0 15px}
+ .mobile-brand{display:block;font:22px Oswald}
+ .mobile-brand span{color:var(--red)}
+ .mobile-menu{display:block}
+ .breadcrumb{display:none}
+ .content{padding:0 16px 50px}
+ .hero{
+  margin:0 -16px;padding:55px 20px;
+  min-height:550px;background-position:60% center;
+ }
+ .hero h1{font-size:72px}
+ .hero-meta{right:15px;font-size:10px}
+ .section{padding:50px 0 5px}
+ .section-number{font-size:35px}
+ .profile{grid-template-columns:1fr}
+ .profile-image{min-height:350px}
+ .profile-info{grid-template-columns:1fr 1fr}
+ .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+ .gallery-card{height:250px}
+ .box{padding:18px}
+ footer{margin-top:50px}
+ .mobile-overlay{
+  display:block;position:fixed;inset:0;z-index:190;
+  background:#0009;opacity:0;pointer-events:none;transition:.3s;
+ }
+ .mobile-overlay.show{opacity:1;pointer-events:auto}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+ .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+<div id="progress"></div>
+<div class="noise"></div>
+<div class="mobile-overlay" id="overlay"></div>
+
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+ <div class="brand">DARK<span>MIKEY</span><small>CLASSIFIED CHARACTER ARCHIVE</small></div>
+ <div class="side-label">DATABASE / БАЗА</div>
+ <nav class="side-nav">
+  <a href="#home" class="active"><span class="nav-icon">⌂</span>Главная</a>
+  <a href="#profile"><span class="nav-icon">◈</span>Досье Майки</a>
+  <a href="#biography"><span class="nav-icon">▤</span>Биография</a>
+  <a href="#timeline"><span class="nav-icon">◷</span>Хронология</a>
+  <a href="#abilities"><span class="nav-icon">✦</span>Способности</a>
+  <a href="#darkness"><span class="nav-icon">◉</span>Тёмная сторона</a>
+ </nav>
+ <div class="side-label">UNIVERSE / ВСЕЛЕННАЯ</div>
+ <nav class="side-nav">
+  <a href="#organizations"><span class="nav-icon">♜</span>Организации</a>
+  <a href="#characters"><span class="nav-icon">♟</span>Персонажи</a>
+  <a href="#relationships"><span class="nav-icon">♡</span>Отношения</a>
+  <a href="#gallery"><span class="nav-icon">▧</span>Галерея</a>
+  <a href="#facts"><span class="nav-icon">✧</span>Факты и секреты</a>
+  <a href="#faq"><span class="nav-icon">?</span>Вопросы</a>
+ </nav>
+ <div class="side-bottom">
+  <div class="side-label">SYSTEM STATUS</div>
+  <div class="status">
+   <span class="status-dot"></span><strong>DATABASE ONLINE</strong><br>
+   PROJECT: DARK MIKEY<br>
+   VERSION: 2.0 ARCHIVE<br>
+   ACCESS: PUBLIC
+  </div>
+ </div>
+</aside>
+
+<main class="main">
+ <div class="topbar">
+  <button class="icon-btn mobile-menu" id="mobileMenu">☰</button>
+  <div class="mobile-brand">DARK<span>MIKEY</span></div>
+  <div class="breadcrumb">DATABASE <span>/</span> MANJIRO SANO <span>/</span> PROFILE</div>
+  <div class="top-actions">
+   <button class="icon-btn" id="searchOpen" title="Поиск">⌕</button>
+   <button class="icon-btn" id="favoriteBtn" title="Избранное">♡</button>
+   <button class="icon-btn" id="infoBtn" title="Информация">i</button>
+  </div>
+ </div>
+
+ <div class="content">
+  <section class="hero" id="home">
+   <div class="hero-content">
+    <div class="tag">● CLASSIFIED FILE / 001</div>
+    <h1>MANJIRO<span>SANO</span></h1>
+    <div class="jp">佐野 万次郎 — マイキー</div>
+    <p>
+     Непобедимый Майки. Лидер, чьё имя известно всему
+     преступному миру Токио. За спокойной улыбкой
+     скрывается человек, чья судьба тесно связана
+     с дружбой, потерями и внутренней борьбой.
+    </p>
+    <div class="btn-row">
+     <a class="btn red" href="#profile">Открыть досье ↗</a>
+     <a class="btn dark" href="#gallery">Галерея</a>
+    </div>
+   </div>
+   <div class="hero-meta">TOKYO / JAPAN — 佐野万次郎</div>
+  </section>
+
+  <section class="section" id="profile">
+   <div class="section-head">
+    <div><div class="eyebrow">01 / PERSONAL FILE</div><h2 class="title">ЛИЧНОЕ <span>ДОСЬЕ</span></h2>
+    <p class="sub">Основная информация о Мандзиро Сано.</p></div>
+    <div class="section-number">01</div>
+   </div>
+   <div class="profile">
+    <div class="profile-image reveal">
+     <img src="https://wibu.com.vn/wp-content/uploads/2024/09/Sano-Manjiro.png" alt="Мандзиро Сано Майки" onerror="this.style.display='none'">
+     <div class="image-caption">MANJIRO SANO<small>THE INVINCIBLE MIKEY</small></div>
+    </div>
+    <div class="profile-info">
+     <div class="data"><small>ПОЛНОЕ ИМЯ</small><strong>Мандзиро Сано</strong></div>
+     <div class="data"><small>ПРОЗВИЩЕ</small><strong>Майки / Mikey</strong></div>
+     <div class="data"><small>ИМЯ НА ЯПОНСКОМ</small><strong>佐野 万次郎</strong></div>
+     <div class="data"><small>ДЕНЬ РОЖДЕНИЯ</small><strong>20 августа</strong></div>
+     <div class="data"><small>РОСТ</small><strong>162 см</strong></div>
+     <div class="data"><small>ВЕС</small><strong>56 кг</strong></div>
+     <div class="data"><small>ГРУППА КРОВИ</small><strong>B</strong></div>
+     <div class="data"><small>ЦВЕТ ВОЛОС</small><strong>Светлый / блонд</strong></div>
+     <div class="data wide"><small>ИЗВЕСТНЫЕ ПРОЗВИЩА</small><strong>Непобедимый Майки · Invincible Mikey</strong></div>
+     <div class="data wide"><small>ОСНОВНАЯ ОРГАНИЗАЦИЯ</small><strong>Токийская банда Мандзи — Тосва</strong></div>
+     <div class="data wide"><small>ОЗВУЧИВАНИЕ</small><strong>Ю Хаяси — японская версия</strong></div>
+    </div>
+   </div>
+   <div class="grid grid-3" style="margin-top:15px">
+    <div class="box"><div class="box-label">IDENTITY</div><div class="big-number">001</div><h3>Личность</h3><p>Мандзиро Сано — центральная фигура истории и лидер, вокруг которого формируются судьбы многих персонажей.</p></div>
+    <div class="box"><div class="box-label">REPUTATION</div><div class="big-number">MIKEY</div><h3>Репутация</h3><p>Прозвище «Непобедимый Майки» связано с его исключительными боевыми способностями.</p></div>
+    <div class="box"><div class="box-label">SYMBOL</div><div class="big-number">卍</div><h3>Символ</h3><p>Образ Тосвы и её символика занимают важное место в истории персонажа.</p></div>
+   </div>
+  </section>
+
+  <section class="section" id="biography">
+   <div class="section-head">
+    <div><div class="eyebrow">02 / BACKGROUND</div><h2 class="title">БИОГРАФИЯ <span>МАЙКИ</span></h2></div>
+    <div class="section-number">02</div>
+   </div>
+   <div class="grid grid-2">
+    <div class="box article reveal">
+     <div class="box-label">CHILDHOOD / ДЕТСТВО</div>
+     <h3>Семья Сано</h3>
+     <p>Мандзиро родился в семье Сано. Его дед владеет додзё, где Майки знакомится с боевыми искусствами. Семья и близкие люди становятся важнейшей частью его жизни.</p>
+     <p>Старший брат Синъитиро оказывает огромное влияние на мировоззрение Майки. Его образ и воспоминания о нём неоднократно становятся важной частью сюжета.</p>
+    </div>
+    <div class="box article reveal">
+     <div class="box-label">FRIENDSHIP / ДРУЖБА</div>
+     <h3>Создание Тосвы</h3>
+     <p>Майки вместе с близкими друзьями становится одним из основателей Токийской банды Мандзи. В начале истории Тосва — не просто группировка, а круг друзей, объединённых общими идеалами.</p>
+     <p>Дракен, Баджи, Мицуя, Пачин и другие основатели играют важную роль в становлении организации.</p>
+    </div>
+    <div class="box article reveal">
+     <div class="box-label">CONFLICT / КОНФЛИКТ</div>
+     <h3>Цена лидерства</h3>
+     <p>Быть лидером означает нести ответственность за людей. Майки старается быть опорой для товарищей, но пережитые события постепенно меняют его.</p>
+     <p>История показывает, насколько тяжело человеку сохранять себя, когда он постоянно сталкивается с потерями.</p>
+    </div>
+    <div class="box article reveal">
+     <div class="box-label">INNER WORLD / ВНУТРЕННИЙ МИР</div>
+     <h3>Человек за образом</h3>
+     <p>Майки может быть весёлым, непосредственным и даже беззаботным рядом с друзьями. Однако за этим образом скрывается сложный внутренний конфликт.</p>
+     <p>Его история исследует одиночество, ответственность, привязанность и последствия выбора.</p>
+    </div>
+   </div>
+   <div class="callout">Внимание: следующие разделы содержат сюжетные спойлеры к Tokyo Revengers, включая поздние арки манги.</div>
+  </section>
+
+  <section class="section" id="timeline">
+   <div class="section-head">
+    <div><div class="eyebrow">03 / CHRONOLOGY</div><h2 class="title">ХРОНОЛОГИЯ <span>СОБЫТИЙ</span></h2>
+    <p class="sub">Ключевые этапы истории Майки. Краткая навигация по сюжету.</p></div>
+    <div class="section-number">03</div>
+   </div>
+   <div class="tabs" id="timelineTabs">
+    <button class="tab active" data-era="all">ВСЁ</button>
+    <button class="tab" data-era="early">РАННИЕ СОБЫТИЯ</button>
+    <button class="tab" data-era="middle">КОНФЛИКТЫ</button>
+    <button class="tab" data-era="late">ПОЗДНИЕ АРКИ</button>
+   </div>
+   <div class="timeline" id="timelineList">
+    <article class="time-item" data-era="early"><small>EARLY YEARS</small><h3>Детство Майки</h3><p>Семья Сано, додзё деда и влияние старшего брата Синъитиро.</p></article>
+    <article class="time-item" data-era="early"><small>FOUNDATION</small><h3>Основание Тосвы</h3><p>Майки и его друзья создают Токийскую банду Мандзи.</p></article>
+    <article class="time-item" data-era="early"><small>MOEBIUS ARC</small><h3>Конфликт с Мёбиус</h3><p>События, которые проверяют дружбу и лидерство Майки.</p></article>
+    <article class="time-item" data-era="middle"><small>VALHALLA ARC</small><h3>Вальхалла</h3><p>Тяжёлые события и противостояние, влияющее на будущее Тосвы.</p></article>
+    <article class="time-item" data-era="middle"><small>BLACK DRAGON</small><h3>Чёрные драконы</h3><p>Новые противники, сложные отношения и испытания для главных героев.</p></article>
+    <article class="time-item" data-era="middle"><small>TENJIKU ARC</small><h3>Тенджику</h3><p>Один из ключевых конфликтов, затрагивающих семью и прошлое Майки.</p></article>
+    <article class="time-item" data-era="late"><small>THREE DEITIES</small><h3>Три божества</h3><p>Майки оказывается в центре масштабного противостояния нескольких сил.</p></article>
+    <article class="time-item" data-era="late"><small>KANTO MANJI</small><h3>Канто Мандзи</h3><p>Новый этап жизни Майки и изменения в его окружении.</p></article>
+    <article class="time-item" data-era="late"><small>FINAL ARC</small><h3>Финальная часть</h3><p>Развязка истории, судьбы героев и итоговые решения.</p></article>
+   </div>
+  </section>
+
+  <section class="section" id="abilities">
+   <div class="section-head">
+    <div><div class="eyebrow">04 / COMBAT ANALYSIS</div><h2 class="title">БОЕВЫЕ <span>СПОСОБНОСТИ</span></h2>
+    <p class="sub">Анализ показанных в произведении особенностей боевого стиля персонажа.</p></div>
+    <div class="section-number">04</div>
+   </div>
+   <div class="grid grid-2">
+    <div class="box reveal"><div class="box-label">SIGNATURE TECHNIQUE</div><h3>Удары ногами</h3><p>Одна из наиболее узнаваемых особенностей Майки — мощные удары ногами. Именно они становятся важной частью его боевого образа.</p></div>
+    <div class="box reveal"><div class="box-label">PHYSICAL ABILITY</div><h3>Скорость и реакция</h3><p>В боевых сценах Майки демонстрирует быструю реакцию и способность резко менять дистанцию.</p></div>
+    <div class="box reveal"><div class="box-label">MARTIAL ARTS</div><h3>Боевые навыки</h3><p>Его техника связана с тренировками и опытом, полученным в детстве в додзё семьи Сано.</p></div>
+    <div class="box reveal"><div class="box-label">MENTAL STRENGTH</div><h3>Решительность</h3><p>Майки редко отступает перед противниками и обладает сильной волей, хотя внутренние переживания влияют на его решения.</p></div>
+   </div>
+   <div class="warning">Оценки способностей здесь качественные, а не официальные числовые характеристики из авторского справочника.</div>
+  </section>
+
+  <section class="section" id="darkness">
+   <div class="section-head">
+    <div><div class="eyebrow">05 / PSYCHOLOGICAL FILE</div><h2 class="title">ТЁМНАЯ <span>СТОРОНА</span></h2></div>
+    <div class="section-number">05</div>
+   </div>
+   <div class="grid grid-2">
+    <div class="box article reveal">
+     <div class="box-label">THE DARK IMPULSES</div>
+     <h3>Тёмные импульсы</h3>
+     <p>Одна из центральных психологических тем, связанных с Майки. Внутреннее состояние персонажа становится важным фактором развития сюжета.</p>
+     <p>Это не просто изменение поведения, а часть более широкой истории о боли, потерях и попытках сохранить контроль над собой.</p>
+    </div>
+    <div class="box article reveal">
+     <div class="box-label">ISOLATION</div>
+     <h3>Одиночество лидера</h3>
+     <p>Майки часто воспринимает себя как опору для окружающих. Из-за этого ему трудно показывать слабость и обращаться за поддержкой.</p>
+     <p>Его отношения с друзьями показывают, насколько важна для него возможность доверять другим.</p>
+    </div>
+   </div>
+   <div class="quote-box" style="margin-top:15px">
+    <div class="qmark">“</div>
+    <blockquote>За самой сильной улыбкой иногда скрывается самая тяжёлая борьба.</blockquote>
+    <small>EDITORIAL NOTE — ФАНАТСКАЯ ФОРМУЛИРОВКА, НЕ ЦИТАТА ИЗ АНИМЕ</small>
+   </div>
+  </section>
+
+  <section class="section" id="organizations">
+   <div class="section-head">
+    <div><div class="eyebrow">06 / FACTIONS DATABASE</div><h2 class="title">ОРГАНИЗАЦИИ <span>И ГРУППИРОВКИ</span></h2></div>
+    <div class="section-number">06</div>
+   </div>
+   <div class="grid grid-3">
+    <div class="box"><div class="box-label">MAIN ORGANIZATION</div><h3>Токийская Мандзи</h3><p>Тосва — организация, основанная Майки и его друзьями. Её ранняя история тесно связана с дружбой основателей.</p></div>
+    <div class="box"><div class="box-label">RIVAL GROUP</div><h3>Вальхалла</h3><p>Группировка, играющая важную роль в ранних сюжетных конфликтах.</p></div>
+    <div class="box"><div class="box-label">RIVAL GROUP</div><h3>Чёрные драконы</h3><p>Организация с собственной историей и несколькими поколениями лидеров.</p></div>
+    <div class="box"><div class="box-label">RIVAL GROUP</div><h3>Тенджику</h3><p>Группировка, ставшая одним из наиболее серьёзных противников Тосвы.</p></div>
+    <div class="box"><div class="box-label">LATER TIMELINE</div><h3>Канто Мандзи</h3><p>Организация, связанная с более поздним периодом истории Майки.</p></div>
+    <div class="box"><div class="box-label">LATER TIMELINE</div><h3>Бонтен</h3><p>Организация из одной из альтернативных будущих временных линий произведения.</p></div>
+   </div>
+  </section>
+
+  <section class="section" id="characters">
+   <div class="section-head">
+    <div><div class="eyebrow">07 / CHARACTER DATABASE</div><h2 class="title">БАЗА <span>ПЕРСОНАЖЕЙ</span></h2>
+    <p class="sub">Найди героя и открой его краткое досье.</p></div>
+    <div class="section-number">07</div>
+   </div>
+   <div class="search-row">
+    <input id="characterSearch" class="search" placeholder="Поиск персонажа..." aria-label="Поиск персонажа">
+    <div class="filter-count" id="characterCount">8 PERSONS</div>
+   </div>
+   <div class="grid grid-4" id="characterGrid">
+    <article class="character" data-name="Дракен Кен Рюгудзи" data-title="Кен Рюгудзи — Дракен" data-role="Заместитель командира Тосвы" data-description="Один из ближайших друзей Майки. Дракен известен своей силой, ответственностью и преданностью товарищам.">
+     <div class="character-img"><b>DR</b></div><div class="character-body"><small>VICE-COMMANDER</small><h3>Дракен</h3><p>Кен Рюгудзи</p></div>
+    </article>
+    <article class="character" data-name="Баджи Кейске" data-title="Кейске Баджи" data-role="Основатель Тосвы" data-description="Один из основателей Тосвы. Его дружба с Майки и преданность друзьям важны для истории.">
+     <div class="character-img"><b>BJ</b></div><div class="character-body"><small>FOUNDING MEMBER</small><h3>Баджи</h3><p>Кейске Баджи</p></div>
+    </article>
+    <article class="character" data-name="Такемичи Ханагаки" data-title="Такемичи Ханагаки" data-role="Главный герой" data-description="Такемичи пытается изменить прошлое и спасти людей, которые ему дороги. Его отношения с Майки становятся важной линией сюжета.">
+     <div class="character-img"><b>TK</b></div><div class="character-body"><small>PROTAGONIST</small><h3>Такемичи</h3><p>Такемичи Ханагаки</p></div>
+    </article>
+    <article class="character" data-name="Мицуя Такаши" data-title="Такаши Мицуя" data-role="Основатель Тосвы" data-description="Один из основателей Тосвы. Спокойный и заботливый человек, который дорожит друзьями и семьёй.">
+     <div class="character-img"><b>MY</b></div><div class="character-body"><small>FOUNDING MEMBER</small><h3>Мицуя</h3><p>Такаши Мицуя</p></div>
+    </article>
+    <article class="character" data-name="Эмма Сано" data-title="Эмма Сано" data-role="Сестра Майки" data-description="Младшая сестра Майки. Её отношения с близкими имеют большое значение для эмоциональной стороны истории.">
+     <div class="character-img"><b>EM</b></div><div class="character-body"><small>FAMILY</small><h3>Эмма</h3><p>Эмма Сано</p></div>
+    </article>
+    <article class="character" data-name="Синъитиро Сано" data-title="Синъитиро Сано" data-role="Старший брат Майки" data-description="Старший брат Майки и важная фигура в его прошлом. Его влияние остаётся значимым на протяжении истории.">
+     <div class="character-img"><b>SH</b></div><div class="character-body"><small>FAMILY</small><h3>Синъитиро</h3><p>Синъитиро Сано</p></div>
+    </article>
+    <article class="character" data-name="Изана Курокава" data-title="Изана Курокава" data-role="Лидер Тенджику" data-description="Персонаж, чья история связана с семьёй Сано и конфликтом вокруг Тенджику.">
+     <div class="character-img"><b>IZ</b></div><div class="character-body"><small>TENJIKU</small><h3>Изана</h3><p>Изана Курокава</p></div>
+    </article>
+    <article class="character" data-name="Сандзу Харучиё" data-title="Харучиё Сандзу" data-role="Связан с поздними организациями" data-description="Персонаж, играющий заметную роль в поздних сюжетных линиях и связанных с Майки организациях.">
+     <div class="character-img"><b>SZ</b></div><div class="character-body"><small>LATER ARC</small><h3>Сандзу</h3><p>Харучиё Сандзу</p></div>
+    </article>
+   </div>
+  </section>
+
+  <section class="section" id="relationships">
+   <div class="section-head">
+    <div><div class="eyebrow">08 / CONNECTION MAP</div><h2 class="title">СВЯЗИ <span>ПЕРСОНАЖЕЙ</span></h2></div>
+    <div class="section-number">08</div>
+   </div>
+   <div class="grid grid-2">
+    <div class="relation"><div class="relation-icon">DR</div><div><h4>Дракен</h4><p>Лучший друг · заместитель командира</p></div></div>
+    <div class="relation"><div class="relation-icon">BJ</div><div><h4>Баджи</h4><p>Друг детства · сооснователь Тосвы</p></div></div>
+    <div class="relation"><div class="relation-icon">SH</div><div><h4>Синъитиро</h4><p>Старший брат · важнейшее влияние</p></div></div>
+    <div class="relation"><div class="relation-icon">EM</div><div><h4>Эмма</h4><p>Младшая сестра</p></div></div>
+    <div class="relation"><div class="relation-icon">TK</div><div><h4>Такемичи</h4><p>Друг · человек, пытающийся спасти Майки</p></div></div>
+    <div class="relation"><div class="relation-icon">IZ</div><div><h4>Изана</h4><p>Сложная связь через семью Сано</p></div></div>
+   </div>
+  </section>
+
+  <section class="section" id="gallery">
+   <div class="section-head">
+    <div><div class="eyebrow">09 / VISUAL ARCHIVE</div><h2 class="title">ГАЛЕРЕЯ <span>MIKEY</span></h2>
+    <p class="sub">Нажми на изображение, чтобы открыть его крупнее.</p></div>
+    <div class="section-number">09</div>
+   </div>
+   <div class="grid grid-3" id="galleryGrid">
+    <div class="gallery-card" data-image="https://s.animeanime.jp/imgs/p/64XVvff3mD9cFhi_PU1_DqGg_6ytrq_oqaqr/500983.jpg?zoom=spacing"><img src="https://s.animeanime.jp/imgs/p/64XVvff3mD9cFhi_PU1_DqGg_6ytrq_oqaqr/500983.jpg?zoom=spacing" alt="Майки постер" loading="lazy"><span>MANJIRO / POSTER</span></div>
+    <div class="gallery-card" data-image="https://wibu.com.vn/wp-content/uploads/2024/09/Sano-Manjiro.png"><img src="https://wibu.com.vn/wp-content/uploads/2024/09/Sano-Manjiro.png" alt="Майки полный рост" loading="lazy"><span>MIKEY / CHARACTER</span></div>
+    <div class="gallery-card" data-image="https://s3-ap-northeast-1.amazonaws.com/hobbystock/img/item/00000291745/pc_detail_0.jpg"><img src="https://s3-ap-northeast-1.amazonaws.com/hobbystock/img/item/00000291745/pc_detail_0.jpg" alt="Майки в форме Тосвы" loading="lazy"><span>TOMAN UNIFORM</span></div>
+    <div class="gallery-card" data-image="https://png.klev.club/uploads/posts/2024-05/png-klev-club-au4n-p-maiki-tokiiskie-mstiteli-png-3.png"><img src="https://png.klev.club/uploads/posts/2024-05/png-klev-club-au4n-p-maiki-tokiiskie-mstiteli-png-3.png" alt="Майки сидит" loading="lazy"><span>CASUAL MIKEY</span></div>
+    <div class="gallery-card" data-image="https://spice.eplus.jp/images/MjhXWb3DmCMb2BBfPCrzc214V6iAaHG6HjqOIWGPyd0dErsoNM278QxTWsI7ntBo/"><img src="https://spice.eplus.jp/images/MjhXWb3DmCMb2BBfPCrzc214V6iAaHG6HjqOIWGPyd0dErsoNM278QxTWsI7ntBo/" alt="Обложка Tokyo Revengers" loading="lazy"><span>VOLUME COVER</span></div>
+    <div class="gallery-card" data-image="https://a.storyblok.com/f/178900/507x933/c710a670da/d0bd334958d59427b9a4ed53a64d0be71655567543_main.png/m/filters%3Aquality%2895%29format%28webp%29"><img src="https://a.storyblok.com/f/178900/507x933/c710a670da/d0bd334958d59427b9a4ed53a64d0be71655567543_main.png/m/filters%3Aquality%2895%29format%28webp%29" alt="Майки в зимней одежде" loading="lazy"><span>WINTER STYLE</span></div>
+   </div>
+   <p class="sub" style="margin-top:12px">Изображения загружаются с внешних сайтов. Их доступность зависит от владельцев ресурсов и подключения к интернету.</p>
+  </section>
+
+  <section class="section" id="facts">
+   <div class="section-head">
+    <div><div class="eyebrow">10 / EXTRA DATA</div><h2 class="title">ФАКТЫ <span>И СЕКРЕТЫ</span></h2></div>
+    <div class="section-number">10</div>
+   </div>
+   <div class="grid grid-3">
+    <div class="box"><div class="big-number">01</div><h3>Прозвище</h3><p>Майки известен как «Непобедимый Майки» благодаря своей боевой репутации.</p></div>
+    <div class="box"><div class="big-number">02</div><h3>Семья</h3><p>Семья Сано играет центральную роль в раскрытии прошлого персонажа.</p></div>
+    <div class="box"><div class="big-number">03</div><h3>Дружба</h3><p>Майки придаёт большое значение людям, которых считает близкими.</p></div>
+    <div class="box"><div class="big-number">04</div><h3>Еда</h3><p>В разных материалах о персонаже упоминаются его любовь к сладостям и привычка наслаждаться едой.</p></div>
+    <div class="box"><div class="big-number">05</div><h3>Мотоцикл</h3><p>С образом Майки ассоциируется мотоцикл Honda CB250T.</p></div>
+    <div class="box"><div class="big-number">06</div><h3>Контраст</h3><p>Беззаботное поведение рядом с друзьями контрастирует с его образом во время конфликтов.</p></div>
+   </div>
+  </section>
+
+  <section class="section" id="faq">
+   <div class="section-head">
+    <div><div class="eyebrow">11 / KNOWLEDGE BASE</div><h2 class="title">ВОПРОСЫ <span>И ОТВЕТЫ</span></h2></div>
+    <div class="section-number">11</div>
+   </div>
+   <div class="accordion"><button class="accordion-btn">Кто такой Майки? <span class="plus">＋</span></button><div class="accordion-content">Мандзиро Сано — персонаж манги и аниме Tokyo Revengers, известный под прозвищем Майки.</div></div>
+   <div class="accordion"><button class="accordion-btn">Почему его называют непобедимым? <span class="plus">＋</span></button><div class="accordion-content">Это прозвище связано с его исключительной боевой репутацией и победами над сильными противниками.</div></div>
+   <div class="accordion"><button class="accordion-btn">Кто лучший друг Майки? <span class="plus">＋</span></button><div class="accordion-content">Одним из самых близких друзей Майки является Кен Рюгудзи, известный как Дракен.</div></div>
+   <div class="accordion"><button class="accordion-btn">Кто создал Tokyo Revengers? <span class="plus">＋</span></button><div class="accordion-content">Автор оригинальной манги — Кэн Вакуи.</div></div>
+   <div class="accordion"><button class="accordion-btn">Есть ли у Майки тёмная сторона? <span class="plus">＋</span></button><div class="accordion-content">Да. Его внутренние конфликты и тёмные импульсы — одна из важных сюжетных тем произведения.</div></div>
+  </section>
+
+  <section class="section" id="sources">
+   <div class="section-head">
+    <div><div class="eyebrow">12 / REFERENCE LINKS</div><h2 class="title">ВНЕШНИЕ <span>ИСТОЧНИКИ</span></h2></div>
+    <div class="section-number">12</div>
+   </div>
+   <div class="box source-list">
+    <a href="https://tokyo-revengers-anime.com/" target="_blank" rel="noopener">Официальный сайт аниме Tokyo Revengers <span>↗</span></a>
+    <a href="https://tokyorevengers.fandom.com/wiki/Manjiro_Sano" target="_blank" rel="noopener">Tokyo Revengers Wiki — Manjiro Sano <span>↗</span></a>
+    <a href="https://tokyorevengers.fandom.com/wiki/Manjiro_Sano/Image_Gallery" target="_blank" rel="noopener">Галерея персонажа <span>↗</span></a>
+    <a href="https://www.tvmaze.com/characters/900259/tokyo-revengers-manjiro-mikey-sano" target="_blank" rel="noopener">TVmaze — профиль персонажа <span>↗</span></a>
+   </div>
+  </section>
+
+  <footer>
+   <div><strong>DARK<span>MIKEY</span></strong><br>FAN DATABASE / TOKYO REVENGERS</div>
+   <div>Неофициальный фанатский проект.<br>© 2026 · Все права на оригинальные материалы принадлежат правообладателям.</div>
+   <div><a href="#home">НАВЕРХ ↑</a><br>VERSION 2.0</div>
+  </footer>
+ </div>
+</main>
+</div>
+
+<!-- Универсальное окно -->
+<div class="modal" id="modal">
+ <div class="modal-window">
+  <button class="modal-close" id="modalClose">✕</button>
+  <div class="modal-body" id="modalBody"></div>
+ </div>
+</div>
+
+<!-- Поиск по сайту -->
+<div class="modal" id="searchModal">
+ <div class="modal-window">
+  <button class="modal-close" id="searchClose">✕</button>
+  <div class="modal-body">
+   <div class="eyebrow">GLOBAL SEARCH</div>
+   <h2>ПОИСК ПО БАЗЕ</h2>
+   <input class="search" id="globalSearch" placeholder="Например: биография, Дракен, способности...">
+   <div id="searchResults" style="margin-top:15px"></div>
+  </div>
+ </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const $$=s=>document.querySelectorAll(s);
+
+const modal=$('#modal');
+const modalBody=$('#modalBody');
+const toast=$('#toast');
+
+function showToast(message){
+ toast.textContent=message;
+ toast.classList.add('show');
+ clearTimeout(showToast.timer);
+ showToast.timer=setTimeout(()=>toast.classList.remove('show'),2300);
+}
+function openModal(html){
+ modalBody.innerHTML=html;
+ modal.classList.add('show');
+ document.body.classList.add('modal-open');
+}
+function closeModal(){
+ modal.classList.remove('show');
+ document.body.classList.remove('modal-open');
+}
+$('#modalClose').addEventListener('click',closeModal);
+modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){closeModal();$('#searchModal').classList.remove('show');}
+});
+
+const sidebar=$('#sidebar');
+const overlay=$('#overlay');
+function toggleMenu(open){
+ sidebar.classList.toggle('open',open);
+ overlay.classList.toggle('show',open);
+}
+$('#mobileMenu').addEventListener('click',()=>toggleMenu(!sidebar.classList.contains('open')));
+overlay.addEventListener('click',()=>toggleMenu(false));
+$$('.side-nav a').forEach(a=>a.addEventListener('click',()=>toggleMenu(false)));
+
+const navLinks=$$('.side-nav a');
+const sections=$$('.section[id],.hero[id]');
+const sectionObserver=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   navLinks.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+entry.target.id));
+  }
+ });
+},{rootMargin:'-25% 0px -65% 0px'});
+sections.forEach(s=>sectionObserver.observe(s));
+
+const revealObserver=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('visible');
+   revealObserver.unobserve(entry.target);
+  }
+ });
+},{threshold:.08});
+$$('.reveal,.box,.character,.relation,.gallery-card,.time-item').forEach(el=>{
+ el.classList.add('reveal');
+ revealObserver.observe(el);
+});
+
+window.addEventListener('scroll',()=>{
+ const height=document.documentElement.scrollHeight-innerHeight;
+ $('#progress').style.width=(height>0?scrollY/height*100:0)+'%';
+},{passive:true});
+
+// Хронология
+$$('#timelineTabs .tab').forEach(tab=>{
+ tab.addEventListener('click',()=>{
+  $$('#timelineTabs .tab').forEach(t=>t.classList.remove('active'));
+  tab.classList.add('active');
+  const era=tab.dataset.era;
+  $$('.time-item').forEach(item=>{
+   item.style.display=era==='all'||item.dataset.era===era?'block':'none';
+  });
+ });
+});
+
+// Поиск персонажей
+const characterCards=[...$$('.character')];
+$('#characterSearch').addEventListener('input',e=>{
+ const q=e.target.value.toLowerCase().trim();
+ let count=0;
+ characterCards.forEach(card=>{
+  const match=(card.dataset.name+' '+card.textContent).toLowerCase().includes(q);
+  card.style.display=match?'block':'none';
+  if(match)count++;
+ });
+ $('#characterCount').textContent=count+' RESULTS';
+});
+
+// Досье персонажей
+characterCards.forEach(card=>{
+ card.addEventListener('click',()=>{
+  openModal(`
+   <div class="eyebrow">CHARACTER FILE / DATABASE</div>
+   <h2>${card.dataset.title}</h2>
+   <div class="tag">${card.dataset.role}</div>
+   <p style="margin-top:20px">${card.dataset.description}</p>
+   <p style="margin-top:20px;color:#777">Раздел является кратким фанатским описанием персонажа.</p>
+  `);
+ });
+});
+
+// Галерея
+$$('.gallery-card').forEach(card=>{
+ card.addEventListener('click',()=>{
+  const img=card.dataset.image;
+  const title=card.querySelector('span').textContent;
+  openModal(`
+   <div class="eyebrow">VISUAL ARCHIVE</div>
+   <h2>${title}</h2>
+   <img src="${img}" alt="${title}">
+   <p>Изображение из внешнего источника. Доступность зависит от источника.</p>
+  `);
+ });
+});
+
+// FAQ
+$$('.accordion-btn').forEach(btn=>{
+ btn.addEventListener('click',()=>{
+  const item=btn.parentElement;
+  item.classList.toggle('open');
+  btn.querySelector('.plus').textContent=item.classList.contains('open')?'－':'＋';
+ });
+});
+
+// Избранное
+let favorite=localStorage.getItem('mikeyFavorite')==='true';
+function updateFavorite(){
+ $('#favoriteBtn').textContent=favorite?'♥':'♡';
+ $('#favoriteBtn').style.color=favorite?'#ff3048':'';
+}
+updateFavorite();
+$('#favoriteBtn').addEventListener('click',()=>{
+ favorite=!favorite;
+ localStorage.setItem('mikeyFavorite',String(favorite));
+ updateFavorite();
+ showToast(favorite?'Майки добавлен в избранное':'Удалено из избранного');
+});
+
+// Информация
+$('#infoBtn').addEventListener('click',()=>{
+ openModal(`
+  <div class="eyebrow">ABOUT PROJECT</div>
+  <h2>DARK MIKEY</h2>
+  <p>Неофициальная фанатская энциклопедия, посвящённая Мандзиро Сано из Tokyo Revengers.</p>
+  <p style="margin-top:15px">Версия: 2.0<br>Дизайн: Dark Red<br>Хранение избранного: LocalStorage<br>Адаптация: Mobile / Desktop</p>
+  <div class="callout">Проект создан поклонниками и не связан с правообладателями Tokyo Revengers.</div>
+ `);
+});
+
+// Глобальный поиск
+const searchModal=$('#searchModal');
+$('#searchOpen').addEventListener('click',()=>{
+ searchModal.classList.add('show');
+ $('#globalSearch').focus();
+});
+$('#searchClose').addEventListener('click',()=>searchModal.classList.remove('show'));
+searchModal.addEventListener('click',e=>{if(e.target===searchModal)searchModal.classList.remove('show')});
+
+const searchable=[...$$('section[id]')];
+$('#globalSearch').addEventListener('input',e=>{
+ const q=e.target.value.toLowerCase().trim();
+ const results=$('#searchResults');
+ if(!q){results.innerHTML='<p style="color:#777;font-size:12px">Введи запрос для поиска.</p>';return;}
+ const found=searchable.filter(section=>section.innerText.toLowerCase().includes(q));
+ results.innerHTML=found.length?found.map(section=>`
+  <a href="#${section.id}" class="source-list" style="display:block;padding:12px;border-bottom:1px solid #292929;color:#ddd;font-size:12px">
+   ${section.querySelector('.title')?.innerText||section.id} <span style="color:#e50925">↗</span>
+  </a>`).join(''):'<p style="color:#777;font-size:12px">Ничего не найдено.</p>';
+ results.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>searchModal.classList.remove('show')));
+});
+
+$('#searchResults').innerHTML='<p style="color:#777;font-size:12px">Ищи информацию по всем разделам.</p>';
+</script>
+</body>
+
+<style>
+/* DARK MIKEY 3.0 — CHARACTER DATABASE */
+.mikey-db{padding:80px 5%;background:#090909;color:#fff}
+.mikey-db h2{font-size:clamp(28px,5vw,48px);text-transform:uppercase}
+.mikey-db h2 span{color:#e32636}
+.db-subtitle{color:#999;margin:12px 0 30px}
+.db-controls{display:flex;gap:10px;flex-wrap:wrap;margin:25px 0}
+.db-controls input{flex:1;min-width:190px;background:#171717;border:1px solid #333;color:white;padding:14px;border-radius:8px}
+.db-filter{background:#171717;color:#ccc;border:1px solid #333;padding:12px 17px;border-radius:7px;cursor:pointer}
+.db-filter.active,.db-filter:hover{background:#b71929;color:white}
+.db-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.db-card{background:#151515;border:1px solid #292929;border-radius:12px;overflow:hidden;cursor:pointer;transition:.3s}
+.db-card:hover{transform:translateY(-7px);border-color:#d52638;box-shadow:0 12px 35px #b7192925}
+.db-card img{width:100%;height:280px;object-fit:cover;background:#222}
+.db-card-info{padding:17px}
+.db-card-info h3{margin:0 0 7px;font-size:19px}
+.db-card-info p{color:#aaa;font-size:13px}
+.db-tag{display:inline-block;color:#ff5968;border:1px solid #70202a;padding:5px 9px;border-radius:20px;font-size:11px;margin-top:10px}
+.db-modal{position:fixed;inset:0;background:#000e;z-index:9999;display:none;align-items:center;justify-content:center;padding:15px}
+.db-modal.open{display:flex}
+.db-modal-content{background:#141414;border:1px solid #a91c2b;border-radius:14px;max-width:700px;width:100%;max-height:90vh;overflow:auto;position:relative}
+.db-modal-content img{width:100%;height:300px;object-fit:cover}
+.db-modal-text{padding:25px}
+.db-modal-text h2{color:#ff4053}
+.db-modal-text p{line-height:1.7;color:#ccc}
+.db-close{position:absolute;right:13px;top:13px;background:#b71929;border:0;color:white;border-radius:50%;width:38px;height:38px;font-size:20px;cursor:pointer}
+.db-empty{color:#999;padding:30px;text-align:center;grid-column:1/-1}
+</style>
+
+<section class="mikey-db" id="character-database">
+  <h2>CHARACTER <span>DATABASE</span></h2>
+  <p class="db-subtitle">Досье ключевых персонажей Tokyo Revengers.</p>
+
+  <div class="db-controls">
+    <input id="dbSearch" placeholder="Поиск персонажа...">
+    <button class="db-filter active" data-group="all">Все</button>
+    <button class="db-filter" data-group="toman">Томан</button>
+    <button class="db-filter" data-group="valhalla">Вальхалла</button>
+    <button class="db-filter" data-group="other">Другие</button>
+  </div>
+
+  <div class="db-grid" id="dbGrid"></div>
+</section>
+
+<div class="db-modal" id="dbModal">
+  <div class="db-modal-content">
+    <button class="db-close" id="dbClose">×</button>
+    <img id="dbImage" src="" alt="">
+    <div class="db-modal-text">
+      <h2 id="dbName"></h2>
+      <p id="dbDescription"></p>
+      <p id="dbExtra"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+const characters = [
+ {
+ name:"Мандзиро Сано",
+ en:"Manjiro Sano",
+ group:"toman",
+ role:"Лидер Томана",
+ image:"https://placehold.co/600x800/171717/ffffff?text=MANJIRO+SANO",
+ description:"Мандзиро Сано, известный как Майки, — один из центральных персонажей Tokyo Revengers. Он является основателем и лидером Токийской банды Мандзи.",
+ extra:"Прозвище: Непобедимый Майки. Близкие связи: Кен Рюгудзи, Такэмити Ханагаки, Эмма Сано."
+ },
+ {
+ name:"Кен Рюгудзи",
+ en:"Ken Ryuguji",
+ group:"toman",
+ role:"Вице-лидер Томана",
+ image:"https://placehold.co/600x800/171717/ffffff?text=KEN+RYUGUJI",
+ description:"Кен Рюгудзи, также известный как Дракен, — один из основателей Томана и ближайший друг Майки.",
+ extra:"Отличительные черты: татуировка дракона, высокий рост, сильное чувство ответственности."
+ },
+ {
+ name:"Такэмити Ханагаки",
+ en:"Takemichi Hanagaki",
+ group:"toman",
+ role:"Участник Томана",
+ image:"https://placehold.co/600x800/171717/ffffff?text=TAKEMICHI",
+ description:"Такэмити — главный герой истории. Он получает возможность перемещаться между прошлым и будущим, пытаясь изменить судьбы близких.",
+ extra:"Главная особенность: невероятная стойкость и решимость."
+ },
+ {
+ name:"Кейсуке Баджи",
+ en:"Keisuke Baji",
+ group:"toman",
+ role:"Капитан первого отряда",
+ image:"https://placehold.co/600x800/171717/ffffff?text=BAJI",
+ description:"Один из основателей Томана. Баджи известен своей импульсивностью, преданностью друзьям и боевым характером.",
+ extra:"Связи: Майки, Чифую Мацуно, Казутора Ханэмия."
+ },
+ {
+ name:"Чифую Мацуно",
+ en:"Chifuyu Matsuno",
+ group:"toman",
+ role:"Вице-капитан первого отряда",
+ image:"https://placehold.co/600x800/171717/ffffff?text=CHIFUYU",
+ description:"Верный товарищ Баджи и один из самых преданных участников Томана.",
+ extra:"Отличительные черты: спокойствие, рассудительность и верность друзьям."
+ },
+ {
+ name:"Казутора Ханэмия",
+ en:"Kazutora Hanemiya",
+ group:"valhalla",
+ role:"Участник Вальхаллы",
+ image:"https://placehold.co/600x800/171717/ffffff?text=KAZUTORA",
+ description:"Один из основателей Томана. Его сложные отношения с Майки становятся важной частью сюжета.",
+ extra:"Ключевая тема персонажа: вина, последствия поступков и искупление."
+ },
+ {
+ name:"Тэтта Кисаки",
+ en:"Tetta Kisaki",
+ group:"other",
+ role:"Стратег",
+ image:"https://placehold.co/600x800/171717/ffffff?text=KISAKI",
+ description:"Один из главных антагонистов истории. Известен умением манипулировать людьми и строить сложные планы.",
+ extra:"Главная особенность: стратегическое мышление и влияние на события."
+ },
+ {
+ name:"Изана Курокава",
+ en:"Izana Kurokawa",
+ group:"other",
+ role:"Лидер Тэндзикю",
+ image:"https://placehold.co/600x800/171717/ffffff?text=IZANA",
+ description:"Изана — значимая фигура в истории Tokyo Revengers. Его прошлое тесно связано с семьёй Сано.",
+ extra:"Организация: Тэндзикю."
+ }
+];
+
+const grid=document.getElementById("dbGrid");
+const search=document.getElementById("dbSearch");
+const filters=[...document.querySelectorAll(".db-filter")];
+const modal=document.getElementById("dbModal");
+
+let activeGroup="all";
+
+function render(){
+ const query=search.value.toLowerCase().trim();
+ const list=characters.filter(c=>
+  (activeGroup==="all"||c.group===activeGroup)&&
+  (c.name.toLowerCase().includes(query)||c.en.toLowerCase().includes(query)||c.role.toLowerCase().includes(query))
+ );
+
+ grid.innerHTML="";
+
+ if(!list.length){
+  grid.innerHTML='<div class="db-empty">Персонажи не найдены.</div>';
+  return;
+ }
+
+ list.forEach(c=>{
+  const card=document.createElement("article");
+  card.className="db-card";
+
+  const img=document.createElement("img");
+  img.src=c.image;
+  img.alt=c.name;
+  img.loading="lazy";
+
+  img.onerror=()=>{
+   img.src="https://placehold.co/600x800/171717/ffffff?text="+encodeURIComponent(c.en);
+  };
+
+  const info=document.createElement("div");
+  info.className="db-card-info";
+
+  const title=document.createElement("h3");
+  title.textContent=c.name;
+
+  const role=document.createElement("p");
+  role.textContent=c.role;
+
+  const tag=document.createElement("span");
+  tag.className="db-tag";
+  tag.textContent=c.en;
+
+  info.append(title,role,tag);
+  card.append(img,info);
+  card.addEventListener("click",()=>openCharacter(c));
+  grid.append(card);
+ });
+}
+
+function openCharacter(c){
+ document.getElementById("dbImage").src=c.image;
+ document.getElementById("dbName").textContent=c.name;
+ document.getElementById("dbDescription").textContent=c.description;
+ document.getElementById("dbExtra").textContent=c.extra;
+ modal.classList.add("open");
+ document.body.style.overflow="hidden";
+}
+
+function closeModal(){
+ modal.classList.remove("open");
+ document.body.style.overflow="";
+}
+
+filters.forEach(button=>{
+ button.addEventListener("click",()=>{
+  filters.forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  activeGroup=button.dataset.group;
+  render();
+ });
+});
+
+search.addEventListener("input",render);
+document.getElementById("dbClose").addEventListener("click",closeModal);
+
+modal.addEventListener("click",e=>{
+ if(e.target===modal)closeModal();
+});
+
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")closeModal();
+});
+
+render();
+})();
+</script>
+ 
+<style>
+/* DARK MIKEY 4.0 — RELATIONSHIP NETWORK */
+.relationships{padding:75px 5%;background:#080808;color:#fff}
+.relationships h2{font-size:clamp(28px,5vw,46px);text-transform:uppercase}
+.relationships h2 span{color:#e32636}
+.rel-description{color:#999;margin:12px 0 25px}
+.rel-toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.rel-toolbar input{flex:1;min-width:180px;background:#171717;border:1px solid #333;border-radius:8px;padding:13px;color:white}
+.rel-toolbar button{background:#171717;color:#ddd;border:1px solid #393939;padding:12px 16px;border-radius:8px;cursor:pointer}
+.rel-toolbar button.active,.rel-toolbar button:hover{background:#a91c2b;border-color:#a91c2b;color:white}
+.rel-stage{position:relative;min-height:570px;border:1px solid #292929;border-radius:14px;background:radial-gradient(circle at center,#241014 0%,#101010 45%,#080808 100%);overflow:hidden}
+.rel-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rel-lines line{stroke:#8d2834;stroke-width:2;opacity:.65}
+.rel-lines line.friend{stroke:#4e8d75}
+.rel-lines line.conflict{stroke:#c13b3b;stroke-dasharray:7 6}
+.rel-node{position:absolute;transform:translate(-50%,-50%);width:105px;background:#181818;border:1px solid #8e2936;border-radius:12px;padding:10px 5px;text-align:center;cursor:pointer;color:#fff;z-index:2;transition:.2s}
+.rel-node:hover,.rel-node.selected{background:#7c1725;box-shadow:0 0 25px #e3263650;transform:translate(-50%,-50%) scale(1.08)}
+.rel-node strong{display:block;font-size:12px}
+.rel-node small{display:block;color:#aaa;font-size:10px;margin-top:5px}
+.rel-legend{display:flex;gap:18px;flex-wrap:wrap;color:#aaa;font-size:12px;margin:17px 0}
+.rel-legend span:before{content:"";display:inline-block;width:17px;height:3px;background:#8d2834;margin:0 7px 3px 0}
+.rel-legend .friend-key:before{background:#4e8d75}
+.rel-legend .enemy-key:before{background:#c13b3b}
+.rel-detail{margin-top:20px;background:#141414;border:1px solid #333;border-radius:12px;padding:22px;display:none}
+.rel-detail.open{display:block}
+.rel-detail h3{color:#ff4053;margin-bottom:10px}
+.rel-detail p{color:#ccc;line-height:1.6}
+.rel-detail button{margin-top:15px;background:#a91c2b;color:white;border:0;padding:11px 17px;border-radius:7px;cursor:pointer}
+@media(max-width:600px){
+ .rel-stage{min-height:500px}
+ .rel-node{width:85px;padding:8px 3px}
+ .rel-node strong{font-size:10px}
+ .rel-node small{font-size:9px}
+}
+</style>
+
+<section class="relationships" id="relationships">
+ <h2>RELATIONSHIP <span>NETWORK</span></h2>
+ <p class="rel-description">Интерактивная схема связей персонажей Tokyo Revengers.</p>
+
+ <div class="rel-toolbar">
+  <input id="relSearch" placeholder="Найти персонажа...">
+  <button class="active" data-rel="all">Все связи</button>
+  <button data-rel="friend">Союзники</button>
+  <button data-rel="conflict">Конфликты</button>
+ </div>
+
+ <div class="rel-stage" id="relStage">
+  <svg class="rel-lines" id="relLines"></svg>
+ </div>
+
+ <div class="rel-legend">
+  <span>Связи</span>
+  <span class="friend-key">Союзники</span>
+  <span class="enemy-key">Конфликты</span>
+ </div>
+
+ <div class="rel-detail" id="relDetail">
+  <h3 id="relName">Персонаж</h3>
+  <p id="relRole"></p>
+  <p id="relInfo"></p>
+  <button id="relClear">Сбросить выбор</button>
+ </div>
+</section>
+
+<script>
+(()=>{
+const stage=document.getElementById("relStage");
+const svg=document.getElementById("relLines");
+const detail=document.getElementById("relDetail");
+
+const people=[
+ {id:"mikey",name:"Майки",role:"Лидер Томана",x:50,y:48,info:"Мандзиро Сано. Центральная фигура истории и один из основателей Томана."},
+ {id:"draken",name:"Дракен",role:"Вице-лидер Томана",x:25,y:24,info:"Кен Рюгудзи. Ближайший друг Майки и один из основателей банды."},
+ {id:"baji",name:"Баджи",role:"Первый отряд",x:75,y:24,info:"Кейсуке Баджи. Один из основателей Томана."},
+ {id:"chifuyu",name:"Чифую",role:"Первый отряд",x:87,y:55,info:"Чифую Мацуно. Верный товарищ Баджи."},
+ {id:"takemichi",name:"Такэмити",role:"Томан",x:70,y:80,info:"Такэмити Ханагаки. Герой, пытающийся изменить будущее."},
+ {id:"kazutora",name:"Казутора",role:"Вальхалла",x:30,y:80,info:"Казутора Ханэмия. Его история тесно связана с Майки и Баджи."},
+ {id:"kisaki",name:"Кисаки",role:"Антагонист",x:12,y:52,info:"Тэтта Кисаки. Манипулятор и один из ключевых антагонистов."}
+];
+
+const relations=[
+ ["mikey","draken","friend"],
+ ["mikey","baji","friend"],
+ ["mikey","takemichi","friend"],
+ ["mikey","kazutora","conflict"],
+ ["mikey","kisaki","conflict"],
+ ["baji","chifuyu","friend"],
+ ["baji","kazutora","friend"],
+ ["takemichi","draken","friend"],
+ ["kisaki","takemichi","conflict"]
+];
+
+let filter="all";
+let selected=null;
+
+function draw(){
+ stage.querySelectorAll(".rel-node").forEach(n=>n.remove());
+ svg.innerHTML="";
+ const width=stage.clientWidth;
+ const height=stage.clientHeight;
+
+ svg.setAttribute("viewBox",`0 0 ${width} ${height}`);
+
+ relations.forEach(([a,b,type])=>{
+  if(filter!=="all"&&filter!==type)return;
+  const p1=people.find(p=>p.id===a);
+  const p2=people.find(p=>p.id===b);
+  const line=document.createElementNS("http://www.w3.org/2000/svg","line");
+  line.setAttribute("x1",width*p1.x/100);
+  line.setAttribute("y1",height*p1.y/100);
+  line.setAttribute("x2",width*p2.x/100);
+  line.setAttribute("y2",height*p2.y/100);
+  line.classList.add(type);
+  svg.appendChild(line);
+ });
+
+ people.forEach(p=>{
+  const node=document.createElement("button");
+  node.className="rel-node"+(selected===p.id?" selected":"");
+  node.style.left=p.x+"%";
+  node.style.top=p.y+"%";
+  node.innerHTML=`<strong>${p.name}</strong><small>${p.role}</small>`;
+  node.addEventListener("click",()=>select(p.id));
+  stage.appendChild(node);
+ });
+}
+
+function select(id){
+ selected=id;
+ const p=people.find(x=>x.id===id);
+ document.getElementById("relName").textContent=p.name;
+ document.getElementById("relRole").textContent=p.role;
+ document.getElementById("relInfo").textContent=p.info;
+
+ const links=relations.filter(r=>r[0]===id||r[1]===id);
+ const names=links.map(r=>{
+  const other=people.find(p=>p.id===(r[0]===id?r[1]:r[0]));
+  return other.name+(r[2]==="friend"?" — союзник":" — конфликт");
+ });
+
+ document.getElementById("relInfo").textContent+=" Связи: "+(names.join("; ")||"нет данных");
+ detail.classList.add("open");
+ draw();
+}
+
+document.querySelectorAll("[data-rel]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll("[data-rel]").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  filter=button.dataset.rel;
+  draw();
+ });
+});
+
+document.getElementById("relSearch").addEventListener("input",e=>{
+ const q=e.target.value.toLowerCase().trim();
+ const match=people.find(p=>p.name.toLowerCase().includes(q)||p.role.toLowerCase().includes(q));
+ if(match&&q)select(match.id);
+});
+
+document.getElementById("relClear").addEventListener("click",()=>{
+ selected=null;
+ detail.classList.remove("open");
+ draw();
+});
+
+window.addEventListener("resize",draw);
+draw();
+})();
+</script>
+
+<style>
+/* DARK MIKEY 5.0 — ULTIMATE GALLERY */
+.dm-gallery{padding:75px 5%;background:#090909;color:#fff}
+.dm-gallery h2{font-size:clamp(28px,5vw,46px);text-transform:uppercase}
+.dm-gallery h2 span{color:#e32636}
+.dm-gallery p{color:#999;margin:12px 0 25px}
+.dm-g-toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:25px}
+.dm-g-toolbar input{flex:1;min-width:180px;background:#171717;border:1px solid #333;color:white;padding:13px;border-radius:8px}
+.dm-g-toolbar button{background:#171717;color:#ddd;border:1px solid #393939;padding:12px 15px;border-radius:8px;cursor:pointer}
+.dm-g-toolbar button.active,.dm-g-toolbar button:hover{background:#a91c2b;color:white}
+.dm-g-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:15px}
+.dm-g-item{position:relative;overflow:hidden;border-radius:12px;background:#171717;cursor:pointer;border:1px solid #292929}
+.dm-g-item img{display:block;width:100%;height:250px;object-fit:cover;transition:.4s}
+.dm-g-item:hover img{transform:scale(1.07)}
+.dm-g-caption{position:absolute;bottom:0;left:0;right:0;padding:30px 12px 12px;background:linear-gradient(transparent,#000e);font-size:13px}
+.dm-g-fav{position:absolute;top:10px;right:10px;border:0;border-radius:50%;width:36px;height:36px;background:#000b;color:white;font-size:19px;cursor:pointer}
+.dm-g-fav.active{color:#ff4053}
+.dm-g-viewer{position:fixed;inset:0;background:#050505f5;z-index:10001;display:none;align-items:center;justify-content:center;padding:15px}
+.dm-g-viewer.open{display:flex}
+.dm-g-viewer img{max-width:90%;max-height:78vh;object-fit:contain}
+.dm-g-viewer-inner{width:100%;text-align:center}
+.dm-g-viewer-title{color:white;margin-top:15px}
+.dm-g-close,.dm-g-prev,.dm-g-next,.dm-g-play{position:absolute;border:1px solid #555;background:#181818;color:white;border-radius:50%;width:45px;height:45px;font-size:22px;cursor:pointer}
+.dm-g-close{right:18px;top:18px}
+.dm-g-prev{left:15px;top:50%}
+.dm-g-next{right:15px;top:50%}
+.dm-g-play{left:18px;top:18px;font-size:15px}
+.dm-g-empty{grid-column:1/-1;text-align:center;padding:40px;color:#999}
+@media(max-width:500px){
+ .dm-g-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .dm-g-item img{height:210px}
+ .dm-g-viewer img{max-width:100%;max-height:70vh}
+ .dm-g-prev{left:5px}
+ .dm-g-next{right:5px}
+}
+</style>
+
+<section class="dm-gallery" id="ultimate-gallery">
+ <h2>ULTIMATE <span>GALLERY</span></h2>
+ <p>Визуальная коллекция Tokyo Revengers.</p>
+
+ <div class="dm-g-toolbar">
+  <input id="dmGSearch" placeholder="Поиск изображений...">
+  <button class="active" data-gallery-filter="all">Все</button>
+  <button data-gallery-filter="mikey">Майки</button>
+  <button data-gallery-filter="toman">Томан</button>
+  <button data-gallery-filter="other">Другие</button>
+  <button data-gallery-filter="favorites">Избранное ♥</button>
+  <button id="dmGSlideshow">▶ Слайд-шоу</button>
+ </div>
+
+ <div class="dm-g-grid" id="dmGGrid"></div>
+</section>
+
+<div class="dm-g-viewer" id="dmGViewer">
+ <button class="dm-g-close" id="dmGClose">×</button>
+ <button class="dm-g-play" id="dmGViewerPlay">▶</button>
+ <button class="dm-g-prev" id="dmGPrev">‹</button>
+ <div class="dm-g-viewer-inner">
+  <img id="dmGImage" src="" alt="">
+  <div class="dm-g-viewer-title" id="dmGTitle"></div>
+ </div>
+ <button class="dm-g-next" id="dmGNext">›</button>
+</div>
+
+<script>
+(()=>{
+const images=[
+ {id:1,title:"Manjiro Sano",category:"mikey",url:"https://placehold.co/800x1100/171717/ffffff?text=MIKEY+01"},
+ {id:2,title:"Mikey — Dark Side",category:"mikey",url:"https://placehold.co/800x1100/230b10/ffffff?text=DARK+MIKEY"},
+ {id:3,title:"Mikey Portrait",category:"mikey",url:"https://placehold.co/800x1100/171717/ffffff?text=MIKEY+PORTRAIT"},
+ {id:4,title:"Tokyo Manji Gang",category:"toman",url:"https://placehold.co/800x1100/171717/ffffff?text=TOMAN"},
+ {id:5,title:"Draken",category:"toman",url:"https://placehold.co/800x1100/171717/ffffff?text=DRAKEN"},
+ {id:6,title:"Baji",category:"toman",url:"https://placehold.co/800x1100/171717/ffffff?text=BAJI"},
+ {id:7,title:"Chifuyu",category:"toman",url:"https://placehold.co/800x1100/171717/ffffff?text=CHIFUYU"},
+ {id:8,title:"Takemichi",category:"other",url:"https://placehold.co/800x1100/171717/ffffff?text=TAKEMICHI"},
+ {id:9,title:"Kazutora",category:"other",url:"https://placehold.co/800x1100/171717/ffffff?text=KAZUTORA"},
+ {id:10,title:"Kisaki",category:"other",url:"https://placehold.co/800x1100/171717/ffffff?text=KISAKI"},
+ {id:11,title:"Izana",category:"other",url:"https://placehold.co/800x1100/171717/ffffff?text=IZANA"},
+ {id:12,title:"Tokyo Revengers",category:"other",url:"https://placehold.co/800x1100/171717/ffffff?text=TOKYO+REVENGERS"}
+];
+
+const grid=document.getElementById("dmGGrid");
+const viewer=document.getElementById("dmGViewer");
+const search=document.getElementById("dmGSearch");
+
+let category="all";
+let current=0;
+let timer=null;
+let slideshow=false;
+
+let favorites=[];
+try{
+ favorites=JSON.parse(localStorage.getItem("darkMikeyFavorites")||"[]");
+ if(!Array.isArray(favorites))favorites=[];
+}catch(e){favorites=[]}
+
+function save(){
+ localStorage.setItem("darkMikeyFavorites",JSON.stringify(favorites));
+}
+
+function visibleImages(){
+ const q=search.value.toLowerCase().trim();
+ return images.filter(img=>{
+  const categoryMatch=
+   category==="all"||
+   (category==="favorites"?favorites.includes(img.id):img.category===category);
+  return categoryMatch&&img.title.toLowerCase().includes(q);
+ });
+}
+
+function render(){
+ grid.innerHTML="";
+ const list=visibleImages();
+
+ if(!list.length){
+  grid.innerHTML='<div class="dm-g-empty">Изображения не найдены.</div>';
+  return;
+ }
+
+ list.forEach(img=>{
+  const item=document.createElement("article");
+  item.className="dm-g-item";
+
+  const photo=document.createElement("img");
+  photo.src=img.url;
+  photo.alt=img.title;
+  photo.loading="lazy";
+
+  const caption=document.createElement("div");
+  caption.className="dm-g-caption";
+  caption.textContent=img.title;
+
+  const fav=document.createElement("button");
+  fav.className="dm-g-fav"+(favorites.includes(img.id)?" active":"");
+  fav.textContent=favorites.includes(img.id)?"♥":"♡";
+  fav.setAttribute("aria-label","Добавить в избранное");
+
+  fav.addEventListener("click",e=>{
+   e.stopPropagation();
+   if(favorites.includes(img.id)){
+    favorites=favorites.filter(id=>id!==img.id);
+   }else{
+    favorites.push(img.id);
+   }
+   save();
+   render();
+  });
+
+  item.append(photo,caption,fav);
+  item.addEventListener("click",()=>openImage(img.id));
+  grid.appendChild(item);
+ });
+}
+
+function openImage(id){
+ const list=visibleImages();
+ current=list.findIndex(img=>img.id===id);
+ if(current<0)return;
+ showCurrent();
+ viewer.classList.add("open");
+ document.body.style.overflow="hidden";
+}
+
+function showCurrent(){
+ const list=visibleImages();
+ if(!list.length)return;
+ current=(current+list.length)%list.length;
+ const img=list[current];
+ document.getElementById("dmGImage").src=img.url;
+ document.getElementById("dmGTitle").textContent=img.title;
+}
+
+function next(){
+ current++;
+ showCurrent();
+}
+
+function previous(){
+ current--;
+ showCurrent();
+}
+
+function closeViewer(){
+ stopSlideshow();
+ viewer.classList.remove("open");
+ document.body.style.overflow="";
+}
+
+function startSlideshow(){
+ if(!visibleImages().length)return;
+ slideshow=true;
+ document.getElementById("dmGViewerPlay").textContent="Ⅱ";
+ if(!viewer.classList.contains("open")){
+  current=0;
+  viewer.classList.add("open");
+  document.body.style.overflow="hidden";
+  showCurrent();
+ }
+ timer=setInterval(next,2500);
+}
+
+function stopSlideshow(){
+ slideshow=false;
+ clearInterval(timer);
+ timer=null;
+ document.getElementById("dmGViewerPlay").textContent="▶";
+}
+
+function toggleSlideshow(){
+ if(slideshow)stopSlideshow();
+ else startSlideshow();
+}
+
+document.querySelectorAll("[data-gallery-filter]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll("[data-gallery-filter]").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  category=button.dataset.galleryFilter;
+  render();
+ });
+});
+
+search.addEventListener("input",render);
+document.getElementById("dmGClose").addEventListener("click",closeViewer);
+document.getElementById("dmGNext").addEventListener("click",next);
+document.getElementById("dmGPrev").addEventListener("click",previous);
+document.getElementById("dmGSlideshow").addEventListener("click",()=>{
+ startSlideshow();
+});
+document.getElementById("dmGViewerPlay").addEventListener("click",toggleSlideshow);
+
+viewer.addEventListener("click",e=>{
+ if(e.target===viewer)closeViewer();
+});
+
+document.addEventListener("keydown",e=>{
+ if(!viewer.classList.contains("open"))return;
+ if(e.key==="Escape")closeViewer();
+ if(e.key==="ArrowRight")next();
+ if(e.key==="ArrowLeft")previous();
+});
+
+let touchStart=0;
+viewer.addEventListener("touchstart",e=>{
+ touchStart=e.changedTouches[0].screenX;
+},{passive:true});
+
+viewer.addEventListener("touchend",e=>{
+ const difference=e.changedTouches[0].screenX-touchStart;
+ if(Math.abs(difference)>60){
+  if(difference<0)next();
+  else previous();
+ }
+},{passive:true});
+
+render();
+})();
+</script>
+
+<style>
+/* DARK MIKEY 6.0 — FINAL EDITION */
+.dm-final{background:#080808;color:#eee;padding:75px 5%;font-family:inherit}
+.dm-final h2{font-size:clamp(28px,5vw,46px);text-transform:uppercase}
+.dm-final h2 span,.dm-red{color:#e32636}
+.dm-final p{color:#aaa;line-height:1.8}
+.dm-final-hero{position:relative;min-height:390px;border-radius:16px;overflow:hidden;background:linear-gradient(90deg,#080808 5%,#080808bb 55%,transparent),url('https://placehold.co/1400x700/18090d/ffffff?text=DARK+MIKEY') center/cover;padding:55px;display:flex;flex-direction:column;justify-content:center;border:1px solid #41151c}
+.dm-final-hero h1{font-size:clamp(38px,8vw,80px);margin:10px 0;text-transform:uppercase}
+.dm-final-hero .eyebrow{letter-spacing:5px;color:#ff5262;font-size:12px}
+.dm-final-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.dm-final-btn{background:#a91c2b;color:white;border:0;padding:13px 20px;border-radius:7px;cursor:pointer;text-decoration:none}
+.dm-final-btn.secondary{background:#202020;border:1px solid #444}
+.dm-final-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin:30px 0}
+.dm-final-card{background:#141414;border:1px solid #292929;padding:22px;border-radius:12px}
+.dm-final-card h3{color:#ff4053;margin-bottom:12px}
+.dm-final-card .number{font-size:28px;color:#e32636;font-weight:bold}
+.dm-timeline{border-left:2px solid #9c2331;margin:30px 0 30px 10px;padding-left:25px}
+.dm-timeline-item{position:relative;margin:25px 0;padding:17px;background:#141414;border-radius:10px}
+.dm-timeline-item:before{content:"";position:absolute;left:-33px;top:23px;width:13px;height:13px;background:#e32636;border-radius:50%;box-shadow:0 0 12px #e32636}
+.dm-timeline-item h3{color:#ff4053;margin-bottom:8px}
+.dm-quote{padding:35px;background:linear-gradient(120deg,#241014,#111);border-left:4px solid #e32636;border-radius:8px;margin:35px 0;font-size:20px}
+.dm-quote small{display:block;color:#999;margin-top:15px;font-size:12px}
+.dm-final-footer{background:#050505;color:#777;padding:35px 5%;text-align:center;border-top:1px solid #292929}
+.dm-final-footer strong{color:#e32636}
+.dm-final-links{display:flex;justify-content:center;flex-wrap:wrap;gap:20px;margin:18px 0}
+.dm-final-links a{color:#aaa;text-decoration:none}
+.dm-final-links a:hover{color:#ff4053}
+.dm-bookmark{position:fixed;right:17px;bottom:20px;z-index:5000;background:#a91c2b;color:white;border:0;border-radius:50%;width:52px;height:52px;font-size:21px;cursor:pointer;box-shadow:0 5px 25px #000}
+.dm-bookmark-panel{position:fixed;right:15px;bottom:82px;width:min(330px,calc(100% - 30px));max-height:65vh;overflow:auto;background:#151515;border:1px solid #7d202d;border-radius:12px;padding:20px;z-index:5001;display:none}
+.dm-bookmark-panel.open{display:block}
+.dm-bookmark-panel h3{color:#ff4053;margin-bottom:15px}
+.dm-bookmark-item{padding:10px;border-bottom:1px solid #333;display:flex;justify-content:space-between;gap:10px}
+.dm-bookmark-item a{color:#ddd;text-decoration:none}
+.dm-bookmark-item button{background:#7d202d;color:white;border:0;border-radius:5px;padding:5px 9px}
+.dm-settings{margin-top:30px;padding:22px;background:#141414;border:1px solid #333;border-radius:12px}
+.dm-settings button{margin:8px 8px 0 0;padding:10px 15px;background:#252525;border:1px solid #444;color:white;border-radius:7px;cursor:pointer}
+.dm-settings button:hover{background:#a91c2b}
+.dm-top-button{position:fixed;right:18px;bottom:85px;background:#222;color:white;border:1px solid #555;width:43px;height:43px;border-radius:50%;cursor:pointer;z-index:4999}
+@media(max-width:600px){
+ .dm-final-hero{padding:28px;min-height:330px}
+ .dm-final{padding:55px 5%}
+}
+</style>
+
+<section class="dm-final" id="mikey-profile">
+ <div class="dm-final-hero">
+  <div class="eyebrow">TOKYO REVENGERS • CHARACTER ARCHIVE</div>
+  <h1>DARK <span class="dm-red">MIKEY</span></h1>
+  <p>Мандзиро Сано. Непобедимый Майки. Легенда Токийского Манги.</p>
+  <div class="dm-final-actions">
+   <a class="dm-final-btn" href="#mikey-biography">Изучить досье</a>
+   <a class="dm-final-btn secondary" href="#ultimate-gallery">Открыть галерею</a>
+  </div>
+ </div>
+
+ <div id="mikey-biography" style="margin-top:65px">
+  <h2>PERSONAL <span>DOSSIER</span></h2>
+  <p>Мандзиро Сано — один из центральных персонажей манги и аниме Tokyo Revengers, созданных Кэном Вакуи.</p>
+
+  <div class="dm-final-grid">
+   <div class="dm-final-card">
+    <div class="number">01</div>
+    <h3>Имя</h3>
+    <p>Мандзиро Сано (佐野 万次郎).</p>
+   </div>
+   <div class="dm-final-card">
+    <div class="number">02</div>
+    <h3>Прозвище</h3>
+    <p>Майки, Непобедимый Майки.</p>
+   </div>
+   <div class="dm-final-card">
+    <div class="number">03</div>
+    <h3>Организация</h3>
+    <p>Токийская банда Мандзи — Томан.</p>
+   </div>
+   <div class="dm-final-card">
+    <div class="number">04</div>
+    <h3>Семья</h3>
+    <p>Семья Сано. Важную роль в его истории играют Эмма и Синъитиро.</p>
+   </div>
+  </div>
+ </div>
+
+ <div style="margin-top:65px">
+  <h2>STORY <span>TIMELINE</span></h2>
+  <p>Ключевые сюжетные этапы истории Майки. Спойлеры к сюжету.</p>
+
+  <div class="dm-timeline">
+   <div class="dm-timeline-item">
+    <h3>Детство</h3>
+    <p>Знакомство с близкими людьми, увлечение боевыми искусствами и события, которые сформировали характер Майки.</p>
+   </div>
+   <div class="dm-timeline-item">
+    <h3>Основание Томана</h3>
+    <p>Создание Токийской банды Мандзи вместе с друзьями и формирование её первых принципов.</p>
+   </div>
+   <div class="dm-timeline-item">
+    <h3>Конфликт с Вальхаллой</h3>
+    <p>Один из ключевых этапов, связанных с прошлым Майки, Баджи и Казуторы.</p>
+   </div>
+   <div class="dm-timeline-item">
+    <h3>Чёрные драконы</h3>
+    <p>Новые конфликты, испытания и изменения в отношениях между персонажами.</p>
+   </div>
+   <div class="dm-timeline-item">
+    <h3>Будущее Майки</h3>
+    <p>Последствия принятых решений и попытки Такэмити изменить судьбу близких.</p>
+   </div>
+  </div>
+ </div>
+
+ <div class="dm-quote">
+  «Сила — это не только умение побеждать. Важно понимать, ради чего ты сражаешься».
+  <small>Фанатская формулировка, не дословная цитата из произведения.</small>
+ </div>
+
+ <div style="margin-top:65px">
+  <h2>PROJECT <span>FEATURES</span></h2>
+  <div class="dm-final-grid">
+   <div class="dm-final-card">
+    <h3>Энциклопедия</h3>
+    <p>Интерактивная база персонажей с поиском и фильтрами.</p>
+    <a class="dm-final-btn" href="#character-database">Открыть</a>
+   </div>
+   <div class="dm-final-card">
+    <h3>Связи персонажей</h3>
+    <p>Интерактивная схема отношений между героями.</p>
+    <a class="dm-final-btn" href="#relationships">Открыть</a>
+   </div>
+   <div class="dm-final-card">
+    <h3>Галерея</h3>
+    <p>Коллекция изображений и избранное.</p>
+    <a class="dm-final-btn" href="#ultimate-gallery">Открыть</a>
+   </div>
+   <div class="dm-final-card">
+    <h3>Главная страница</h3>
+    <p>Вернуться к началу DARK MIKEY.</p>
+    <a class="dm-final-btn" href="#">Наверх</a>
+   </div>
+  </div>
+ </div>
+
+ <div class="dm-settings">
+  <h3>НАСТРОЙКИ САЙТА</h3>
+  <p>Настрой внешний вид и управление сайтом.</p>
+  <button id="dmTheme">Сменить акцент</button>
+  <button id="dmFont">Увеличить текст</button>
+  <button id="dmReset">Сбросить настройки</button>
+ </div>
+</section>
+
+<div class="dm-bookmark-panel" id="dmBookmarkPanel">
+ <h3>МОИ ЗАКЛАДКИ</h3>
+ <div id="dmBookmarkList"></div>
+ <button class="dm-final-btn" id="dmAddBookmark" style="margin-top:15px">Добавить текущий раздел</button>
+</div>
+
+<button class="dm-bookmark" id="dmBookmarkButton" aria-label="Закладки">★</button>
+<button class="dm-top-button" id="dmTopButton" aria-label="Наверх">↑</button>
+
+<footer class="dm-final-footer">
+ <strong>DARK MIKEY</strong>
+ <p>Фанатский информационный проект по мотивам Tokyo Revengers.</p>
+ <div class="dm-final-links">
+  <a href="#mikey-profile">Досье</a>
+  <a href="#character-database">Персонажи</a>
+  <a href="#relationships">Связи</a>
+  <a href="#ultimate-gallery">Галерея</a>
+ </div>
+ <p>Неофициальный фан-сайт. Не связан с правообладателями Tokyo Revengers.</p>
+ <p>© DARK MIKEY — 2026</p>
+</footer>
+
+<script>
+(()=>{
+const panel=document.getElementById("dmBookmarkPanel");
+const list=document.getElementById("dmBookmarkList");
+const key="darkMikeyBookmarks";
+
+let bookmarks=[];
+try{
+ bookmarks=JSON.parse(localStorage.getItem(key)||"[]");
+ if(!Array.isArray(bookmarks))bookmarks=[];
+}catch(e){bookmarks=[]}
+
+function save(){
+ localStorage.setItem(key,JSON.stringify(bookmarks));
+}
+
+function render(){
+ list.innerHTML="";
+ if(!bookmarks.length){
+  list.textContent="Пока нет сохранённых разделов.";
+  return;
+ }
+
+ bookmarks.forEach((item,index)=>{
+  const row=document.createElement("div");
+  row.className="dm-bookmark-item";
+
+  const link=document.createElement("a");
+  link.href=item.href;
+  link.textContent=item.title;
+
+  const remove=document.createElement("button");
+  remove.textContent="×";
+  remove.addEventListener("click",()=>{
+   bookmarks.splice(index,1);
+   save();
+   render();
+  });
+
+  row.append(link,remove);
+  list.appendChild(row);
+ });
+}
+
+document.getElementById("dmBookmarkButton").addEventListener("click",()=>{
+ panel.classList.toggle("open");
+ render();
+});
+
+document.getElementById("dmAddBookmark").addEventListener("click",()=>{
+ const section=[...document.querySelectorAll("section[id]")].filter(s=>s.getBoundingClientRect().top<window.innerHeight/2).pop();
+ if(!section)return;
+
+ const title=section.querySelector("h1,h2")?.textContent?.trim()||section.id;
+ if(bookmarks.some(b=>b.href==="#"+section.id))return;
+
+ bookmarks.push({title,href:"#"+section.id});
+ save();
+ render();
+});
+
+document.getElementById("dmTopButton").addEventListener("click",()=>{
+ window.scrollTo({top:0,behavior:"smooth"});
+});
+
+let alternate=false;
+document.getElementById("dmTheme").addEventListener("click",()=>{
+ alternate=!alternate;
+ document.documentElement.style.setProperty("--dm-accent",alternate?"#a64bda":"#e32636");
+ document.querySelectorAll(".dm-final h2 span").forEach(el=>{
+  el.style.color=alternate?"#a64bda":"#e32636";
+ });
+});
+
+let enlarged=false;
+document.getElementById("dmFont").addEventListener("click",()=>{
+ enlarged=!enlarged;
+ document.querySelectorAll(".dm-final p").forEach(p=>{
+  p.style.fontSize=enlarged?"18px":"";
+ });
+});
+
+document.getElementById("dmReset").addEventListener("click",()=>{
+ alternate=false;
+ enlarged=false;
+ document.documentElement.style.removeProperty("--dm-accent");
+ document.querySelectorAll(".dm-final h2 span").forEach(el=>el.style.color="#e32636");
+ document.querySelectorAll(".dm-final p").forEach(p=>p.style.fontSize="");
+});
+
+render();
+})();
+</script>
+
+
